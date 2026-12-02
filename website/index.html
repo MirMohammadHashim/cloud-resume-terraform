@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mir Mohammad Hashim | Cloud Engineer (Fresher)</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f2f4f8;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #1f3a5f;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+    header a {
+      color: #9ecbff;
+      margin: 0 8px;
+    }
+    main {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    section {
+      background: white;
+      padding: 16px 24px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+    }
+    h2 {
+      color: #1f3a5f;
+      border-bottom: 2px solid #1f3a5f;
+      padding-bottom: 4px;
+    }
+    .small {
+      color: #666;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      color: #666;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mir Mohammad Hashim</h1>
+    <p>Fresher Cloud Engineer | AWS Certified</p>
+    <p>
+      <a href="mailto:hashmmir51@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mir-hashim-60a123311/">LinkedIn</a>
+      <a href="https://github.com/MirMohammadHashim">GitHub</a>
+    </p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Summary</h2>
+      <p>Cloud engineer with a B.Tech in Computer Science, six months of cloud support experience and a three-tier web application built and documented on AWS. Works with VPC, EC2, EBS, RDS MySQL, IAM, Systems Manager, CloudWatch, S3 and Docker. Keeps databases private, gives each role only the access it needs, stores secrets in Parameter Store and keeps an eye on running costs. Also built a serverless API on AWS with Terraform, using remote state in S3 and a GitHub Actions pipeline. Looking for a junior cloud engineering or cloud support role.</p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul>
+        <li><b>AWS:</b> VPC, EC2, EBS, RDS (MySQL), IAM, Systems Manager (Session Manager, Parameter Store), CloudWatch, SNS, S3, Lambda, API Gateway, DynamoDB</li>
+        <li><b>AWS lab work:</b> Application Load Balancer, target groups, health checks, AMIs, multi-AZ EC2 setup</li>
+        <li><b>AWS familiar:</b> Aurora, Route 53, CloudFront, Auto Scaling</li>
+        <li><b>Infrastructure and OS:</b> Terraform (providers, resources, variables, outputs, S3 remote state), Linux, Docker, Docker Compose, Bash</li>
+        <li><b>Networking:</b> VPC, subnets, routing, TCP/IP, DNS, HTTP/HTTPS, Security Groups, subnetting</li>
+        <li><b>Languages and tools:</b> SQL, MySQL, Python (Flask), JavaScript, Git, GitHub, GitHub Actions (CI and OIDC deploy)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <h3>Cloud Support Engineer Intern, Bearstack</h3>
+      <p class="small">12/2025 - 05/2026 | Srinagar, J&amp;K</p>
+      <ul>
+        <li>Resolved support tickets on EC2 connectivity, Security Groups, DNS and Linux server problems.</li>
+        <li>Set up and managed EC2, S3, EBS, IAM and VPC resources using least-privilege access.</li>
+        <li>Monitored infrastructure in CloudWatch, responded to alerts and ran backup checks.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <h3>Serverless Credit Ledger API on AWS (Terraform)</h3>
+      <p class="small">Terraform, API Gateway, Lambda (Python), DynamoDB, S3, GitHub Actions |
+        <a href="https://github.com/MirMohammadHashim/terraform-aws-credit-ledger">GitHub</a></p>
+      <ul>
+        <li>Built a serverless API (API Gateway, Python Lambda, DynamoDB) entirely in Terraform that records customer credit and payments and returns each customer's balance.</li>
+        <li>Used Terraform variables and outputs, and gave the Lambda a least-privilege IAM role (PutItem and Query on one table).</li>
+        <li>Stored Terraform state in a versioned, encrypted S3 bucket with public access blocked, using S3 state locking.</li>
+        <li>Added a GitHub Actions CI check (fmt and validate) on every push, and a manually triggered deploy workflow that logs in to AWS with OIDC, with no access keys stored.</li>
+      </ul>
+
+      <h3>Credit Book: Three-Tier Web Application on AWS</h3>
+      <p class="small">AWS, VPC, EC2, RDS MySQL, IAM, Systems Manager, S3, Docker, Python, Flask, Gunicorn, JavaScript, CloudWatch, SNS</p>
+      <ul>
+        <li>Built an app for shopkeepers to record customers, credit and payments, with balances calculated automatically.</li>
+        <li>Created a VPC with two public and two private subnets. RDS MySQL sits in the private subnets with no public access and accepts port 3306 only from the backend Security Group.</li>
+        <li>Used Session Manager instead of SSH. Stored the DB password and JWT signing key as SecureString parameters, read at runtime through a least-privilege IAM role.</li>
+        <li>Ran the Flask/Gunicorn REST API in Docker on EC2 with a one-command deploy script and restart on reboot, and served the frontend from the same container.</li>
+        <li>Added bcrypt password hashing, JWT login, parameterised SQL, input validation and ownership checks so users cannot see each other's data.</li>
+        <li>Set up CloudWatch Logs with 7-day retention and a status-check alarm with SNS email alerts. Kept cost near $0.035/hour by skipping a NAT Gateway and an always-on load balancer.</li>
+        <li>Wrote up the architecture, security gaps, cost breakdown, deployment steps and a troubleshooting log of 8 issues and 1 near miss.</li>
+      </ul>
+
+      <h3>AWS Application Load Balancer Lab</h3>
+      <ul>
+        <li>Set up an ALB in front of two EC2 servers in two Availability Zones using an AMI. Worked on target group registration, health checks and Security Group rules, and documented an HTTP 504 fix.</li>
+      </ul>
+
+      <h3>Serverless Resume Site (this page)</h3>
+      <p class="small">Terraform, S3, CloudFront, API Gateway, Lambda (Python), DynamoDB, JavaScript</p>
+      <ul>
+        <li>Hosts this page as a static site in a private S3 bucket, delivered through CloudFront.</li>
+        <li>Shows a visitor counter that calls API Gateway, which runs a Lambda that updates a DynamoDB table. All of it is created with Terraform.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <h3>Islamic University of Science &amp; Technology, B.Tech</h3>
+      <p class="small">Computer Science &amp; Engineering | 2021 - 2025 | Pulwama, Kashmir</p>
+      <h3>Delhi Public School</h3>
+      <p class="small">School Education | 2021 | Srinagar</p>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul>
+        <li>AWS Certified Solutions Architect - Associate</li>
+        <li>AWS Certified Cloud Practitioner (August 2026)</li>
+        <li>AWS Certified AI Practitioner (June 2026)</li>
+        <li>Besant Technologies, Bangalore: training in AWS, CCNA, Linux, SQL and Python</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    Visitors: <span id="count">...</span>
+  </footer>
+
+  <script>
+    fetch("https://isup0qe6z6.execute-api.ap-southeast-2.amazonaws.com/count")
+      .then(function (response) { return response.json(); })
+      .then(function (data) { document.getElementById("count").textContent = data.count; })
+      .catch(function () { document.getElementById("count").textContent = "unavailable"; });
+  </script>
+</body>
+</html>
