@@ -12,9 +12,14 @@ Live site: https://d1kug8wsb5v8mn.cloudfront.net
 
 ## Architecture
 
-Browser -> CloudFront -> S3 (the page)
-Browser -> API Gateway -> Lambda (Python) -> DynamoDB (the counter)
-
+```mermaid
+flowchart LR
+  V[Visitor browser] --> CF[CloudFront]
+  CF --> S3[(S3 private bucket)]
+  V --> API[API Gateway]
+  API --> L[Lambda Python]
+  L --> D[(DynamoDB counter)]
+```
 ## AWS services
 
 S3, CloudFront, API Gateway (HTTP API), Lambda, DynamoDB, IAM
